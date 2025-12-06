@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="I'm Nafil,and this is my personal portfolio website..">
     <meta name="keywords" content="Nafil, Nafil Deka, Nafil ">
-
+ 
     <!--==================== UNICONS ====================-->
     <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.0/css/line.css" />
 
@@ -386,32 +386,35 @@
                         </div>
                 </div>
 
-                <form action="https://formsubmit.co/3291f4338dc27f344cdc564a1df42f85" method="POST" class="contact__form grid">
+                <form id="gform"
+                      action="https://script.google.com/macros/s/AKfycbxA7CmkSzbCDFqnluoi4EJAV4TdvAhillLECnHeY3mpAFRt04km5Wab0nEjw_WyElkA/exec"
+                      method="POST"
+                      class="contact__form grid">
                     <div class="contact__inputs grid">
                         <div class="contact__content">
-                            <label for="" class="contact__label">Name</label>
-                            <input name="name" type="text" class="contact__input">
+                            <label class="contact__label">Name</label>
+                            <input name="name" type="text" class="contact__input" required>
                         </div>
                         <div class="contact__content">
-                            <label for="" class="contact__label">Email</label>
-                            <input name="email" type="email" class="contact__input">
+                            <label class="contact__label">Email</label>
+                            <input name="email" type="email" class="contact__input" required>
                         </div>
                     </div>
+
                     <div class="contact__content">
-                        <label for="" class="contact__label">Content</label>
-                        <input name="message" type="text" class="contact__input">
-                    </div>
-                    <div class="contact__content">
-                        <label for="" class="contact__label">Message</label>
-                        <textarea name="message" id="" cols="0" rows="7" class="contact__input"></textarea>
+                        <label class="contact__label">Subject</label>
+                        <input name="content" type="text" class="contact__input" required>
                     </div>
 
-                    <div>
-                        <button type="submit" class="button button--flex">
-                            Send Message
-                            <i class="uil uil-message button__icon"></i>
-                        </button>
+                    <div class="contact__content">
+                        <label class="contact__label">Message</label>
+                        <textarea name="message" rows="7" class="contact__input" required></textarea>
                     </div>
+
+                    <button type="submit" class="button button--flex">
+                        Send Message
+                        <i class="uil uil-message button__icon"></i>
+                    </button>
                 </form>
             </div>
         </section>
@@ -476,6 +479,52 @@
         });
     </script>
 
+    <!-- popup + submit handler -->
+    <script>
+    (function(){
+      var form = document.getElementById('gform');
+      if (!form) return;
+
+      function createPopup(message) {
+        var modal = document.createElement('div');
+        modal.setAttribute('role','alert');
+        modal.style = 'position:fixed;left:0;top:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.45);z-index:9999;';
+        modal.innerHTML = '<div style="background:#fff;color:#111;padding:20px 24px;border-radius:8px;min-width:260px;max-width:90%;text-align:center;font-family:inherit;box-shadow:0 6px 24px rgba(0,0,0,0.2)">' +
+                          '<p style="margin:0 0 12px;font-size:16px;">' + message + '</p>' +
+                          '<button id="popup-ok" style="padding:8px 14px;border-radius:6px;border:none;background:#0b74de;color:#fff;cursor:pointer;">OK</button>' +
+                          '</div>';
+        document.body.appendChild(modal);
+        return modal;
+      }
+
+      form.addEventListener('submit', function(e){
+        e.preventDefault();
+        var data = new FormData(form);
+
+        fetch(form.action, {
+          method: 'POST',
+          body: data,
+          mode: 'no-cors'
+        })
+        .then(function(){
+          var modal = createPopup('Message submitted successfully!');
+          var timeout = setTimeout(function(){ form.reset(); }, 2000);
+          modal.querySelector('#popup-ok').addEventListener('click', function(){
+            clearTimeout(timeout);
+            form.reset();
+            document.body.removeChild(modal);
+          });
+        })
+        .catch(function(){
+          var modal = createPopup('Submission failed. Please try again.');
+          modal.querySelector('#popup-ok').addEventListener('click', function(){
+            document.body.removeChild(modal);
+          });
+        });
+
+      });
+    })();
+    </script>
 </body>
 
 </html>
